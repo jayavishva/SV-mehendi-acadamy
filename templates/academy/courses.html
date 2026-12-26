@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Courses | SV Mehendi Academy{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><div class="section-kicker eyebrow-gold">SV MEHENDI ACADEMY</div><h1>Choose the skill<br><em>you want to master.</em></h1><p>Two focused learning paths. Clear lessons. Lifetime access to the courses you purchase.</p></div></section>
+<section class="section container course-listing">
+  <div class="listing-top"><span>OUR LEARNING PATHS</span><span>{{ courses|length }} COURSES</span></div>
+  <div class="row g-4">
+  {% for course in courses %}
+    <div class="col-lg-6"><article class="course-tile listing-tile h-100">
+      <div class="tile-top"><span class="tile-index">0{{ forloop.counter }}</span><span class="tile-tag">{% if "Mixology" in course.title %}HENNA MIXOLOGY{% else %}ARTIST TRAINING{% endif %}</span></div>
+      <div class="tile-symbol">{% if "Mixology" in course.title %}◉{% else %}❋{% endif %}</div>
+      <h2>{{ course.title }}</h2><p>{{ course.short_description }}</p>
+      <ul class="course-points"><li>Step-by-step recorded lessons</li><li>Learn at your own pace</li><li>Lifetime access after approval</li></ul>
+      <div class="tile-bottom"><strong>₹{{ course.price }}</strong><a href="{% url 'academy:course_detail' course.slug %}">View curriculum <span>→</span></a></div>
+    </article></div>
+  {% empty %}<p>No active courses yet. Please check back soon.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

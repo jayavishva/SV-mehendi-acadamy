@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="section container narrow">
+    <p class="eyebrow">SECURE ENROLLMENT</p><h1>Complete your payment</h1><div class="course-card mb-4">
+      <h3>{{ course.title }}</h3><p class="price">₹{{ course.price }}</p>
+      <p>Pay to the verified UPI ID below. Do not pay if the displayed UPI name does not match the business identity you expect.</p>
+      <div class="upi-box">
+        <small>UPI ID</small><h4>{{ upi_id|default:'UPI ID not configured' }}</h4><small>Payee</small><strong>{{ upi_name }}</strong>
+      </div>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form-card">
+      {% csrf_token %}{{ form.as_p }}<p class="small text-muted">Your course remains locked until an admin independently verifies the transaction against the bank/UPI statement.</p><button class="btn btn-gold">Submit payment proof</button>
+    </form>
+  </section>
+{% endblock %}

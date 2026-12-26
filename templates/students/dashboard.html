@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My Learning | SV Mehendi Academy{% endblock %}
+{% block content %}
+<section class="student-hero"><div class="container"><div class="section-kicker eyebrow-gold">STUDENT SPACE</div><h1>Welcome back, {{ user.first_name|default:user.username }}.</h1><p>Your learning journey, all in one place.</p></div></section>
+<section class="section container student-content">
+  <div class="row g-3 stats-row"><div class="col-sm-6 col-lg-3"><div class="stat-card"><span>ACTIVE COURSES</span><strong>{{ enrollments|length }}</strong></div></div><div class="col-sm-6 col-lg-3"><div class="stat-card"><span>PENDING PAYMENTS</span><strong>{{ pending_count }}</strong></div></div></div>
+  <div class="section-heading-row my-4"><div><div class="section-kicker">YOUR LIBRARY</div><h2>My courses</h2></div><a class="text-gold-link" href="{% url 'academy:courses' %}">Discover courses ↗</a></div>
+  <div class="row g-4">{% for enrollment in enrollments %}<div class="col-lg-6"><article class="student-course"><div class="student-course-mark">SV</div><div class="student-course-info"><span class="tile-tag">LIFETIME ACCESS</span><h3>{{ enrollment.course.title }}</h3><a class="btn btn-gold mt-2" href="{% url 'students:learning' enrollment.id %}">Continue learning →</a></div></article></div>{% empty %}<div class="col-12"><div class="empty-state"><div class="empty-mark">✧</div><h3>Your learning library is waiting.</h3><p>You do not have an active course yet. Browse the academy and choose your learning path.</p><a class="btn btn-gold" href="{% url 'academy:courses' %}">Explore courses</a></div></div>{% endfor %}</div>
+  <p class="mt-4"><a class="text-gold-link" href="{% url 'students:payments' %}">View payment history →</a></p>
+</section>
+{% endblock %}

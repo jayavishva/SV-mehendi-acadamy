@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="section container">
+    <p class="eyebrow">ADMIN CONTROL CENTER</p><h1>Academy dashboard</h1><div class="row g-3 my-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat">
+          <small>Students</small><strong>{{ student_count }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat">
+          <small>Courses</small><strong>{{ course_count }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat">
+          <small>Pending payments</small><strong>{{ pending_count }}</strong>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat">
+          <small>Active enrollments</small><strong>{{ enrollment_count }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-gold" href="{% url 'administrators:payments' %}">Review payments</a><a class="btn btn-outline-dark" href="{% url 'administrators:courses' %}">Manage courses</a><a class="btn btn-outline-dark" href="/django-admin/">Django admin</a>
+    </div>
+  </section>
+{% endblock %}

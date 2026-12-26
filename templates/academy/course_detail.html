@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} | SV Mehendi Academy{% endblock %}
+{% block content %}
+<section class="page-hero detail-hero"><div class="container"><a class="back-link" href="{% url 'academy:courses' %}">← All courses</a><div class="section-kicker eyebrow-gold">{{ course.level|upper }} COURSE</div><h1>{{ course.title }}</h1><p>{{ course.short_description }}</p></div></section>
+<section class="section container detail-layout">
+  <div class="detail-main"><div class="section-kicker">WHAT YOU WILL LEARN</div><h2>From foundations<br>to confident practice.</h2><div class="curriculum-copy">{{ course.description|linebreaks }}</div></div>
+  <aside class="enroll-panel"><span class="panel-label">COURSE ENROLMENT</span><div class="panel-price">₹{{ course.price }}</div><p class="panel-note">One-time course payment</p><div class="panel-rule"></div><div class="panel-feature"><span>✓</span><div><b>Lifetime access</b><small>Revisit lessons anytime</small></div></div><div class="panel-feature"><span>✓</span><div><b>Recorded lessons</b><small>Learn on your schedule</small></div></div><div class="panel-feature"><span>✓</span><div><b>Course resources</b><small>Materials where provided</small></div></div>
+  {% if user.is_authenticated %}<a class="btn btn-gold btn-lg w-100 mt-4" href="{% url 'payments:submit' course.slug %}">Continue to enrol ↗</a>{% else %}<a class="btn btn-gold btn-lg w-100 mt-4" href="{% url 'accounts:login' %}?next={% url 'payments:submit' course.slug %}">Sign in to enrol ↗</a>{% endif %}
+  <small class="secure-note">Your access is activated after payment approval.</small></aside>
+</section>
+{% endblock %}
